@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Gabarito;
+  src: url("./fonts/gabarito.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Figtree;
+  src: url("./fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* The colors are the ones in the app icon. */
+@theme {
+  --font-display: Gabarito, Figtree, system-ui, sans-serif;
+  --font-sans: Figtree, system-ui, sans-serif;
+  --color-plate: #1c1a17;
+  --color-raised: #292622;
+  --color-line: #403b35;
+  --color-ink: #f7f4ef;
+  --color-soft: #c9c2b8;
+  --color-lavender: #a5a3ff;
+  --color-indigo: #5e5ce6;
+  --color-coral: #ff6961;
+  --color-coral-light: #ff8a80;
+  --color-orange: #fb923c;
+  --color-teal: #2dd4bf;
+  --color-green: #4ade80;
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  @keyframes rise {
+    from {
+      transform: scaleY(0.25);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-plate text-ink overflow-x-clip font-sans text-[17px] leading-relaxed;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+  h2 {
+    @apply text-[clamp(30px,3.6vw,46px)] leading-[1.05] font-bold tracking-tight;
+  }
+  h3 {
+    @apply text-[23px] leading-tight font-semibold;
+  }
+  p {
+    @apply max-w-[62ch] text-pretty;
+  }
+  .legal h1 {
+    @apply text-[clamp(36px,5vw,54px)] leading-[1.05] font-bold tracking-tight;
+  }
+  .legal h2 {
+    @apply mt-11 text-[27px];
+  }
+  .legal :is(p, ul, ol) {
+    @apply mt-3.5;
+  }
+  .legal ul {
+    @apply max-w-[62ch] list-disc space-y-2 pl-5;
+  }
+  .legal ol {
+    @apply max-w-[62ch] list-decimal space-y-2 pl-5;
+  }
+  .legal a {
+    @apply underline underline-offset-3;
+  }
+  :focus-visible {
+    @apply outline-ink rounded-lg outline-3 outline-offset-3;
+  }
+}
