@@ -41,8 +41,7 @@ export function Memory({ on }: SlideProps) {
         />
       </div>
       <p className="enter max-w-[760px] text-[clamp(12px,1vw,14px)] leading-[1.45] text-[#a1a1a8]" style={after(3)}>
-        Playing in the background on one MacBook Air M2, December 2026, circles to scale. Duckify counted with Soloist: 0.11.1
-        for memory, 0.12.1 for the processor. Spotify 1.3.14.
+        Playing in the background on one MacBook Air M2, December 2026, circles to scale. Duckify 0.12.1 and Spotify 1.3.14.
       </p>
     </Slide>
   )
