@@ -18,3 +18,7 @@ npm run build    # finished site in dist/
 - `privacy.html` and `terms.html`: plain pages with the same styles. Spotify requires both before an install, so keep them true when the app changes.
 - The site's address, https://duckify.dev, is in the `<head>` of the HTML files, in `public/robots.txt` and in `public/sitemap.xml`. A new page goes into the sitemap too.
 - `.github/workflows/pages.yml`: puts the site online. It runs only when started by hand.
+
+## License
+
+[GNU General Public License, version 3](LICENSE), like the app.
