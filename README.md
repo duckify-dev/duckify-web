@@ -1,6 +1,6 @@
 # Duckify website
 
-One page about Duckify with downloads. React, Tailwind CSS and Vite.
+A page of full-screen slides about Duckify, a download page and two legal pages. React, Tailwind CSS and Vite.
 
 ```sh
 npm install
@@ -8,10 +8,12 @@ npm run dev      # local preview
 npm run build    # finished site in dist/
 ```
 
-- `src/components`: one file per section of the page.
-- `src/useRelease.ts`: the download links. They follow the newest GitHub release (a prerelease doesn't count until it is marked as Latest). The Spotify API key note and guide show from version 0.12.0 on, and Windows ARM64 gets its button once a release has a file that ends in `-windows-arm64-setup.exe`.
-- `public/assets`: the icon from the app and the screenshots. The screenshots show the app's demo mode with made-up songs and drawn covers, so no real album art is published.
+- `src/slides`: one file per slide. Their order is in `src/App.tsx`.
+- `src/deck`: what moves the slides. `useDeck.ts` handles the wheel, swipes, keys and links such as `/#why`.
+- `src/download.tsx`: the download page, with its parts in `src/components`.
+- `src/useRelease.ts`: the download links. They follow the newest GitHub release (a prerelease doesn't count until it is marked as Latest). The Spotify API key guide shows from version 0.12.0 on, and Windows ARM64 gets its button once a release has a file that ends in `-windows-arm64-setup.exe`.
+- `src/slides/Memory.tsx`: the memory numbers, with the date, the computer and the versions they were measured on.
+- `public/assets`: the icon from the app and the screenshots, 3840 px wide for sharp screens and 1920 px for the rest. The app drew them itself, in its demo mode with made-up songs and drawn covers, so no real album art is published. `looks` has the same screen in every palette, light and dark. `share.png` is the picture for links in chats and social networks.
 - `privacy.html` and `terms.html`: plain pages with the same styles. Spotify requires both before an install, so keep them true when the app changes.
-- `src/components/Why.tsx`: the memory and processor numbers, with the date, the computer and the versions they were measured on.
-- The site's address, https://duckify.dev, is in the `<head>` of the three HTML files.
+- The site's address, https://duckify.dev, is in the `<head>` of the HTML files.
 - `.github/workflows/pages.yml`: puts the site online. It runs only when started by hand.

@@ -6,5 +6,5 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
-  build: { rollupOptions: { input: ['index.html', 'privacy.html', 'terms.html'] } },
+  build: { rollupOptions: { input: ['index.html', 'download.html', 'privacy.html', 'terms.html'] } },
 })

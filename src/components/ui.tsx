@@ -1,46 +1,14 @@
-import type { ComponentProps, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
-export function Wrap({ className = '', ...rest }: ComponentProps<'div'>) {
-  return <div className={`mx-auto w-full max-w-[1200px] px-[clamp(16px,4vw,40px)] ${className}`} {...rest} />
-}
-
-const LOOKS = {
-  solid: 'bg-ink text-plate hover:bg-white',
-  quiet: 'bg-raised text-ink hover:bg-line',
-}
-
-export function Button({
-  look = 'solid',
-  small = false,
-  ...rest
-}: Omit<ComponentProps<'a'>, 'className'> & { look?: keyof typeof LOOKS; small?: boolean }) {
-  const size = small ? 'min-h-11 px-5' : 'min-h-13 px-6.5'
+/** A full-width band of color on the pages that scroll. */
+export function Band({ id, className, title, intro, children }: { id?: string; className: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <a
-      className={`inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap ${size} ${LOOKS[look]}`}
-      {...rest}
-    />
-  )
-}
-
-/** A screenshot of the app, drawn as a window. */
-export function AppWindow({ className = '', ...rest }: ComponentProps<'img'>) {
-  return (
-    <img
-      className={`h-auto max-w-full rounded-[14px] shadow-[0_0_0_1px_#ffffff1f,0_24px_60px_#0000006b] ${className}`}
-      {...rest}
-    />
-  )
-}
-
-export function Section({ id, title, intro, children }: { id: string; title: string; intro: ReactNode; children: ReactNode }) {
-  return (
-    <section id={id} className="pt-[clamp(48px,7vw,96px)] last:pb-[clamp(48px,7vw,96px)]">
-      <Wrap>
-        <h2>{title}</h2>
-        <p className="text-soft mt-3.5">{intro}</p>
+    <section id={id} className={`px-[clamp(20px,5vw,72px)] text-white ${className}`}>
+      <div className="mx-auto max-w-[1120px]">
+        <h2 className="text-[clamp(34px,4.6vw,64px)]">{title}</h2>
+        {intro && <p className="mt-4 max-w-[640px] text-[#dbe6f6]">{intro}</p>}
         {children}
-      </Wrap>
+      </div>
     </section>
   )
 }
