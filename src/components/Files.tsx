@@ -1,11 +1,9 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { RELEASES } from '../links'
 import { needsKey, type Release } from '../useRelease'
 import { Header } from './Header'
 import { DuckAtSea } from './Sea'
 
-const isMac = /Macintosh/.test(navigator.userAgent)
-const isWindows = /Windows/.test(navigator.userAgent)
 const LINK = 'underline underline-offset-3'
 
 function File({ name, about, yours, href, kind }: { name: string; about: ReactNode; yours?: boolean; href?: string; kind: string }) {
@@ -25,6 +23,9 @@ function File({ name, about, yours, href, kind }: { name: string; about: ReactNo
 }
 
 export function Files({ release }: { release: Release }) {
+  // Known only in the browser, because the HTML is the same for everyone.
+  const [system, setSystem] = useState<string>()
+  useEffect(() => setSystem(navigator.userAgent.match(/Macintosh|Windows/)?.[0]), [])
   return (
     <section className="bg-mint text-navy flex min-h-svh flex-col overflow-hidden">
       <Header at="download" />
@@ -44,7 +45,7 @@ export function Files({ release }: { release: Release }) {
           .
         </p>
         <ul className="mx-auto mt-[clamp(26px,5vh,52px)] grid max-w-[1120px] overflow-hidden rounded-[30px] bg-white text-left min-[821px]:grid-cols-3">
-          <File name="macOS" about="For Macs with Apple silicon" yours={isMac} href={release.mac} kind=".dmg" />
+          <File name="macOS" about="For Macs with Apple silicon" yours={system === 'Macintosh'} href={release.mac} kind=".dmg" />
           <File
             name="Windows x64"
             about={
@@ -55,7 +56,7 @@ export function Files({ release }: { release: Release }) {
                 </a>
               </>
             }
-            yours={isWindows}
+            yours={system === 'Windows'}
             href={release.windows}
             kind=".exe"
           />

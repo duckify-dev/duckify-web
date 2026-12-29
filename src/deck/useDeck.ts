@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
-export const calm = matchMedia('(prefers-reduced-motion: reduce)')
+/** There is no screen to ask while the build writes the HTML. */
+const media = (query: string) => (typeof matchMedia === 'undefined' ? { matches: false } : matchMedia(query))
+
+export const calm = media('(prefers-reduced-motion: reduce)')
 /** The same height as the `low` variant in index.css. */
-const low = matchMedia('(max-height: 500px)')
+const low = media('(max-height: 500px)')
 
 const inOut = (t: number) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2)
 const out = (t: number) => 1 - (1 - t) ** 4

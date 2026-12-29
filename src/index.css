@@ -52,8 +52,14 @@
 /* Phones, and screens too low for slides, which then scroll like a plain page. */
 @custom-variant phone (@media (max-width: 700px));
 @custom-variant low (@media (max-height: 500px));
-/* Inside a slide that is not on the screen. */
-@custom-variant away (.slide:not([data-on]) &);
+/* Inside a slide that is not on the screen. Without scripts no slide ever arrives, so everything just stays in place. */
+@custom-variant away {
+  @media (scripting: enabled) {
+    .slide:not([data-on]) & {
+      @slot;
+    }
+  }
+}
 
 @layer base {
   body {
@@ -120,7 +126,7 @@
     transform 0.9s var(--ease-settle),
     opacity 0.72s ease;
   transition-delay: calc(var(--i, 0) * 90ms + 130ms);
-  .slide:not([data-on]) & {
+  @variant away {
     opacity: 0;
     transform: translateY(46px);
   }
