@@ -7,8 +7,10 @@ import { Players } from './components/Players'
 import { Privacy } from './components/Privacy'
 import { Setup } from './components/Setup'
 import { Why } from './components/Why'
+import { needsKey, useRelease } from './useRelease'
 
 export function App() {
+  const release = useRelease()
   return (
     <>
       <Header />
@@ -19,8 +21,8 @@ export function App() {
         </div>
         <Features />
         <Players />
-        <Download />
-        <Setup />
+        <Download release={release} />
+        {needsKey(release) && <Setup />}
         <Privacy />
       </main>
       <Footer />

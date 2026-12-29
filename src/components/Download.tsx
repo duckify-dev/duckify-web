@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { RELEASES } from '../links'
-import { useRelease } from '../useRelease'
+import { needsKey, type Release } from '../useRelease'
 import { Button, Section } from './ui'
 
 const isMac = /Macintosh/.test(navigator.userAgent)
@@ -20,8 +20,7 @@ function Row({ name, about, yours, children }: { name: ReactNode; about: ReactNo
   )
 }
 
-export function Download() {
-  const release = useRelease()
+export function Download({ release }: { release: Release }) {
   return (
     <Section
       id="download"
@@ -36,16 +35,18 @@ export function Download() {
         </>
       }
     >
-      <div className="mt-6 border-l-4 border-orange pl-4.5">
-        <h3>You will need your own Spotify API key</h3>
-        <p className="text-soft mt-1.5">
-          You create it for free on Spotify's developer site, with your own Premium account.{' '}
-          <a className="underline underline-offset-3" href="#key">
-            See the four steps
-          </a>
-          .
-        </p>
-      </div>
+      {needsKey(release) && (
+        <div className="mt-6 border-l-4 border-orange pl-4.5">
+          <h3>You will need your own Spotify API key</h3>
+          <p className="text-soft mt-1.5">
+            You create it for free on Spotify's developer site, with your own Premium account.{' '}
+            <a className="underline underline-offset-3" href="#key">
+              See the four steps
+            </a>
+            .
+          </p>
+        </div>
+      )}
       <ul className="bg-raised mt-8 overflow-hidden rounded-3xl">
         <Row name="macOS" about="Apple silicon and Intel, one download" yours={isMac}>
           <Button href={release.mac}>Download .dmg</Button>

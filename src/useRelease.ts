@@ -10,6 +10,12 @@ export type Release = {
   windowsArm?: string
 }
 
+/** From 0.12.0 on, everyone needs their own Spotify API key. */
+export function needsKey({ version }: Release) {
+  const [major = 0, minor = 0] = version.split('.').map(Number)
+  return major > 0 || minor >= 12
+}
+
 const file = (tag: string, name: string) => `${RELEASES}/download/${tag}/Duckify-${tag}-${name}`
 
 /** Shown at once, and kept when GitHub does not answer. */
