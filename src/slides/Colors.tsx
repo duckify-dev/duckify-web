@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { after, Slide, SUB, type SlideProps } from '../deck/Slide'
+import { sizesOf } from '../pictures'
 import { useTicks } from '../deck/useTicks'
 
 type Palette = { id: string; name: string; color: string; cover?: boolean; paleText?: boolean }
@@ -23,7 +24,7 @@ const SIZES = '(max-width: 700px) 172vw, min(max(1120px, 62vw), 88vw)'
 
 const picture = (theme: string, id: string) => ({
   src: `${LOOKS}/${theme}-${id}.webp`,
-  srcSet: `${LOOKS}/${theme}-${id}.webp 1920w, ${LOOKS}/${theme}-${id}-4k.webp 3840w`,
+  srcSet: sizesOf(`${LOOKS}/${theme}-${id}`),
   sizes: SIZES,
 })
 
@@ -53,8 +54,8 @@ function Swatch({ palette: { id, name, color, cover }, picked, onPick }: { palet
   )
 }
 
-/** `onTone` tells the header whether the text on this slide is pale. */
-export function Colors({ on, onTone }: SlideProps & { onTone: (pale: boolean) => void }) {
+/** The pictures wait until the slide is `near`. `onTone` tells the header whether the text on this slide is pale. */
+export function Colors({ on, near, onTone }: SlideProps & { near: boolean; onTone: (pale: boolean) => void }) {
   const [picked, setPicked] = useState('cover3')
   // Every palette shown so far, the current one last. Its pictures are fetched when it is first picked.
   const [shown, setShown] = useState(['cover3'])
@@ -113,11 +114,13 @@ export function Colors({ on, onTone }: SlideProps & { onTone: (pale: boolean) =>
           <div key={id} className={i === shown.length - 1 && i > 0 ? 'animate-fade' : ''} style={{ position: 'absolute', inset: 0, zIndex: i }}>
             <img
               {...picture('light', id)}
+              loading={near ? 'eager' : 'lazy'}
               alt={id === current ? 'A playlist in Duckify in the color you pick, one half in the light theme' : ''}
               className="absolute inset-0 h-full w-full"
             />
             <img
               {...picture('dark', id)}
+              loading={near ? 'eager' : 'lazy'}
               alt={id === current ? 'and the other half in the dark theme' : ''}
               className="absolute inset-0 h-full w-full [clip-path:polygon(var(--cut-top)_0,100%_0,100%_100%,var(--cut-bottom)_100%)]"
             />

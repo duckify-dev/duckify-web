@@ -1,3 +1,4 @@
+import { sizesOf } from '../pictures'
 import { after, Slide, SUB, type SlideProps } from '../deck/Slide'
 
 const BUTTON = 'inline-flex min-h-12.5 items-center rounded-full px-6.5 text-[17px] font-semibold'
@@ -19,12 +20,13 @@ export function Hero({ on }: SlideProps) {
       </div>
       <img
         src="./assets/home.webp"
-        srcSet="./assets/home.webp 1920w, ./assets/home-4k.webp 3840w"
+        srcSet={sizesOf('./assets/home')}
+        fetchPriority="high"
         sizes="(max-width: 700px) 172vw, min(max(1180px, 62vw), 88vw)"
         width="1280"
         height="820"
         alt="Duckify's home screen with the song that is playing and the queue"
-        className="ease-settle mt-[clamp(22px,4.4vh,52px)] w-[min(max(1180px,62vw),88vw)] max-w-none flex-none rounded-[clamp(9px,1.1vw,16px)] shadow-[0_0_0_1px_#ffffff1c,0_40px_90px_#0000004d] transition-[transform,opacity] delay-100 duration-[1.2s,0.65s] away:translate-y-[34vh] away:scale-[0.86] away:opacity-0 phone:w-[172vw] phone:self-start"
+        className="ease-settle mt-[clamp(22px,4.4vh,52px)] w-[min(max(1180px,62vw),88vw)] max-w-none flex-none rounded-[clamp(9px,1.1vw,16px)] shadow-[0_0_0_1px_#ffffff1c,0_40px_90px_#0000004d] transition-[translate,scale] delay-100 duration-[1.2s] away:translate-y-[34vh] away:scale-[0.86] phone:w-[172vw] phone:self-start"
       />
     </Slide>
   )

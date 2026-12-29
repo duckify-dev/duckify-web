@@ -19,6 +19,14 @@
     <link rel="icon" href="./favicon.ico" sizes="48x48" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <!-- The picture on the first slide. The same sizes are in src/slides/Hero.tsx. -->
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      imagesrcset="./assets/home-1280.webp 1280w, ./assets/home-2560.webp 2560w, ./assets/home-4k.webp 3840w, ./assets/home.webp 1920w"
+      imagesizes="(max-width: 700px) 172vw, min(max(1180px, 62vw), 88vw)"
+    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

@@ -13,7 +13,7 @@ npm run build    # finished site in dist/
 - `src/download.tsx`: the download page, with its parts in `src/components`.
 - `src/useRelease.ts`: the download links. They follow the newest GitHub release (a prerelease doesn't count until it is marked as Latest). The Spotify API key guide shows from version 0.12.0 on, and Windows ARM64 gets its button once a release has a file that ends in `-windows-arm64-setup.exe`.
 - `src/slides/Memory.tsx`: the memory numbers, with the date, the computer and the versions they were measured on.
-- `public/assets`: the icon from the app and the screenshots, 3840 px wide for sharp screens and 1920 px for the rest. The app drew them itself, in its demo mode with made-up songs and drawn covers, so no real album art is published. `looks` has the same screen in every palette, light and dark. `share.png` is the picture for links in chats and social networks.
+- `public/assets`: the icon from the app and the screenshots, each in four widths from 1280 to 3840 px (`src/pictures.ts`). The app drew them itself, in its demo mode with made-up songs and drawn covers, so no real album art is published. `looks` has the same screen in every palette, light and dark. `share.png` is the picture for links in chats and social networks.
 - `public/favicon.svg`, `favicon.ico` and `apple-touch-icon.png`: the app's icon for browser tabs and home screens. The small one has three bars, so it stays clear at 16 px.
 - `privacy.html` and `terms.html`: plain pages with the same styles. Spotify requires both before an install, so keep them true when the app changes.
 - The site's address, https://duckify.dev, is in the `<head>` of the HTML files, in `public/robots.txt` and in `public/sitemap.xml`. A new page goes into the sitemap too.

@@ -96,7 +96,7 @@
 @layer components {
   /* One slide is one screen. */
   .deck {
-    @apply h-dvh snap-y snap-mandatory overflow-y-auto overscroll-none bg-black text-[clamp(17px,min(1.35vw,2.3vh),28px)] leading-[1.42] outline-none low:snap-none;
+    @apply h-dvh snap-y snap-mandatory overflow-y-auto overscroll-none text-[clamp(17px,min(1.35vw,2.3vh),28px)] leading-[1.42] outline-none low:snap-none;
     scrollbar-width: none;
     &::-webkit-scrollbar {
       display: none;

@@ -109,6 +109,8 @@ export function Game({ on }: SlideProps) {
         <div className="ease-settle absolute right-[clamp(16px,4vw,56px)] bottom-[clamp(20px,5vh,52px)] grid w-[min(max(400px,20vw),84vw)] items-end justify-items-end transition-[transform,opacity] delay-600 duration-[0.9s,0.4s] away:translate-y-[60%] away:opacity-0 phone:right-[8vw] phone:bottom-[clamp(24px,6vh,60px)]">
           <img
             src="./assets/mini.webp"
+            srcSet="./assets/mini-640.webp 640w, ./assets/mini.webp 1012w"
+            sizes="min(max(400px, 20vw), 84vw)"
             width="1012"
             height="364"
             alt="Duckify's mini player in the corner of a game"

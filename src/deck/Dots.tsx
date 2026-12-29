@@ -13,7 +13,8 @@ export function Dots({ names, now, dark, go }: { names: string[]; now: number; d
           onClick={() => go(i)}
           className="group grid h-6.5 w-7 cursor-pointer place-items-center"
         >
-          <i className="ease-settle h-[7px] w-[7px] rounded-full bg-current opacity-35 transition-[height,opacity] duration-500 group-aria-current:h-5 group-aria-current:opacity-100" />
+          <i className="col-start-1 row-start-1 size-[7px] rounded-full bg-current opacity-35" />
+          <i className="ease-settle col-start-1 row-start-1 h-5 w-[7px] scale-y-35 rounded-full bg-current opacity-0 transition-[scale,opacity] duration-500 group-aria-current:scale-y-100 group-aria-current:opacity-100" />
         </button>
       ))}
     </nav>

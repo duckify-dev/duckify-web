@@ -28,7 +28,7 @@ export function App() {
         <Game on={now === 1} />
         <Memory on={now === 2} />
         <Lyrics on={now === 3} />
-        <Colors on={now === COLORS} onTone={setPaleColors} />
+        <Colors on={now === COLORS} near={now > 0} onTone={setPaleColors} />
         <End on={now === 5} />
       </main>
     </>
