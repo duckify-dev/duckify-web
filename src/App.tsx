@@ -5,6 +5,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Players } from './components/Players'
 import { Privacy } from './components/Privacy'
+import { Setup } from './components/Setup'
 import { Why } from './components/Why'
 
 export function App() {
@@ -19,6 +20,7 @@ export function App() {
         <Features />
         <Players />
         <Download />
+        <Setup />
         <Privacy />
       </main>
       <Footer />

@@ -39,8 +39,11 @@ export function Download() {
       <div className="mt-6 border-l-4 border-orange pl-4.5">
         <h3>You will need your own Spotify API key</h3>
         <p className="text-soft mt-1.5">
-          Duckify asks for it the first time you open it. You create the key on Spotify's developer site, with your own
-          Premium account.
+          You create it for free on Spotify's developer site, with your own Premium account.{' '}
+          <a className="underline underline-offset-3" href="#key">
+            See the four steps
+          </a>
+          .
         </p>
       </div>
       <ul className="bg-raised mt-8 overflow-hidden rounded-3xl">

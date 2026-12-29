@@ -37,7 +37,7 @@ export function useRelease() {
   const [release, setRelease] = useState(KNOWN)
   useEffect(() => {
     const stop = new AbortController()
-    fetch('https://api.github.com/repos/nikola04/duckify/releases/latest', { signal: stop.signal })
+    fetch('https://api.github.com/repos/duckify-dev/duckify/releases/latest', { signal: stop.signal })
       .then(answer => (answer.ok ? answer.json() : Promise.reject(answer.status)))
       .then((answer: Answer) => setRelease(known => read(answer) ?? known))
       .catch(() => {})

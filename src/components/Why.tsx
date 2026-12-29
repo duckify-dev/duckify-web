@@ -67,8 +67,8 @@ export function Why() {
         </p>
         <p className="text-soft mt-3 text-[15px]">
           Measured on December 28, 2026 on one MacBook Air (M2, 8 GB, macOS 27.2.1), with Duckify 0.11.1 and Spotify
-          1.3.14, counting all of each app's own processes. The Mac was busier during the Spotify readings, so the
-          processor numbers are approximate. Windows is not measured yet.
+          1.3.14, counting all of each app's own processes. Duckify's open window was also scrolled a
+          little, and the Mac was busier during the Spotify readings, so the processor numbers are approximate. Windows is not measured yet.
         </p>
       </figure>
       <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">

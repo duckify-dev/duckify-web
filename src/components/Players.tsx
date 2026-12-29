@@ -15,7 +15,7 @@ const PLAYERS = [
     about: "Spotify's own player, run by Duckify in the background.",
     facts: [
       'Lossless, if your account has it',
-      'Needs a short setup of its own',
+      'Needs a short setup with a second key',
       'No crossfade. The equalizer works on macOS 14.2 or later',
       'For Apple silicon Macs and Windows PCs',
     ],
