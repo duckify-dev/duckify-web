@@ -20,11 +20,11 @@ const file = (tag: string, name: string) => `${RELEASES}/download/${tag}/Duckify
 
 /** Shown at once, and kept when GitHub does not answer. */
 const KNOWN: Release = {
-  version: '0.12.0',
-  mac: file('v0.12.0', 'macos.dmg'),
-  windows: file('v0.12.0', 'windows-x64-setup.exe'),
-  windowsZip: file('v0.12.0', 'windows-x64.zip'),
-  windowsArm: file('v0.12.0', 'windows-arm64-setup.exe'),
+  version: '0.12.1',
+  mac: file('v0.12.1', 'macos.dmg'),
+  windows: file('v0.12.1', 'windows-x64-setup.exe'),
+  windowsZip: file('v0.12.1', 'windows-x64.zip'),
+  windowsArm: file('v0.12.1', 'windows-arm64-setup.exe'),
 }
 
 type Answer = { tag_name: string; assets: { name: string; browser_download_url: string }[] }
