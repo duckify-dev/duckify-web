@@ -22,4 +22,6 @@ npm run build    # finished site in dist/
 
 ## License
 
+Duckify  Copyright (C) 2026  Nikola Nedeljkovic
+
 [GNU General Public License, version 3](LICENSE), like the app.
