@@ -3,8 +3,8 @@ import { after, Slide, SUB, type SlideProps } from '../deck/Slide'
 /** In MB, the middle of the readings on December 28, 2026: 845 to 894 and 124 to 157. */
 const SPOTIFY = 870
 const DUCKIFY = 140
-/** The areas of the circles are to scale, so the width follows the square root. */
-const SCALE = Math.sqrt(DUCKIFY / SPOTIFY)
+/** The width of Duckify's circle next to Spotify's. Its area is 7 times smaller, the upper end of what was measured. */
+const SCALE = Math.sqrt(1 / 7)
 
 function Circle({ name, memory, className, scale }: { name: string; memory: number; className: string; scale?: number }) {
   return (
@@ -41,7 +41,7 @@ export function Memory({ on }: SlideProps) {
         />
       </div>
       <p className="enter max-w-[760px] text-[clamp(12px,1vw,14px)] leading-[1.45] text-[#a1a1a8]" style={after(3)}>
-        Playing in the background on one MacBook Air M2, December 2026, circles to scale. Duckify 0.12.1 and Spotify 1.3.14.
+        Playing in the background on one MacBook Air M2, December 2026. Duckify 0.12.1 and Spotify 1.3.14.
       </p>
     </Slide>
   )
