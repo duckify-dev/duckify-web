@@ -26,7 +26,8 @@ export function Memory({ on }: SlideProps) {
     <Slide id="why" name="Memory" on={on} className="text-paper bg-black">
       <h2 className="enter">5 to 7 times less memory.</h2>
       <p className={`enter text-[#a1a1a8] ${SUB}`} style={after(1)}>
-        Written in Rust, with no web browser inside. On a Mac, playing in the background takes ~4.5% of one processor core.
+        A native, GPU-accelerated interface built with Rust and GPUI, with no web browser inside. On a Mac, playing in the
+        background takes ~4.5% of one processor core.
       </p>
       <div
         className="enter flex min-h-0 w-full flex-1 items-center justify-center gap-[clamp(14px,5vw,90px)] phone:gap-2.5"
