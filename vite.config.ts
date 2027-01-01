@@ -21,5 +21,5 @@ const prerendered: Plugin = {
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), prerendered],
-  build: { rollupOptions: { input: ['index.html', 'download.html', 'privacy.html', 'terms.html'] } },
+  build: { rollupOptions: { input: ['index.html', 'download.html', 'thanks.html', 'privacy.html', 'terms.html'] } },
 })

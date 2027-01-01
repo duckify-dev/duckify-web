@@ -36,7 +36,7 @@ export function Setup() {
   return (
     <Band
       id="key"
-      className="bg-deep pt-[clamp(24px,5vh,60px)] pb-[clamp(56px,9vh,110px)]"
+      className="bg-deep pt-[clamp(56px,9vh,110px)] pb-[clamp(56px,9vh,110px)]"
       title="Your own Spotify key, in four steps."
       intro="Duckify needs it to show your library and search. It is free, and Duckify shows you the same steps after you log in."
     >
