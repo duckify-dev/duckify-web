@@ -100,7 +100,7 @@ export function Colors({ on, near, onTone }: SlideProps & { near: boolean; onTon
     >
       <h2 className="enter">The cover picks the color.</h2>
       <p className={`enter ${SUB}`} style={after(1)}>
-        Duckify can take its color from the album that is playing. Or choose one of six yourself.
+        Duckify can take its color from the album that is playing. Or choose one of six yourself, in light, dark or pure black.
       </p>
       <div role="group" aria-label="Color palette" className="enter mt-[clamp(12px,2.2vh,24px)] flex flex-wrap justify-center gap-2.5" style={after(2)}>
         <div className={group}>
