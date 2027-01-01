@@ -1,6 +1,6 @@
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
-import { DuckAtSea } from './components/Sea'
+import { Sea } from './components/Sea'
 import { downloads, leaveFor } from './downloads'
 import { KEY_GUIDE, RELEASES } from './links'
 import { useRelease } from './useRelease'
@@ -92,7 +92,7 @@ export function DownloadPage() {
             </>
           )}
         </div>
-        <DuckAtSea height={330} floor="#1b2547" className="mt-auto h-[clamp(230px,34vh,330px)] flex-none" />
+        <Sea floor="#1b2547" className="mt-auto h-[clamp(120px,17vh,190px)] flex-none" />
       </section>
       <section id="all" className="bg-navy px-[clamp(20px,5vw,72px)] pt-[clamp(40px,7vh,84px)] pb-7 text-white">
         <div className="mx-auto max-w-[1120px]">

@@ -9,7 +9,7 @@ export function End({ on }: SlideProps) {
       name="Download"
       on={on}
       className="bg-mint text-navy"
-      behind={<DuckAtSea height={420} className="absolute bottom-0 left-0 h-[min(44vh,420px)] overflow-visible" />}
+      behind={<DuckAtSea className="absolute bottom-0 left-0 h-[min(44vh,420px)] overflow-visible" />}
       front={
         <footer className="absolute inset-x-0 bottom-0 flex flex-wrap justify-center gap-x-5 px-5 pb-3.5 text-sm text-white">
           {LEGAL.map(({ name, href }) => (

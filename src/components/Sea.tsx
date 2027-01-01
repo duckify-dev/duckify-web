@@ -35,14 +35,32 @@ export function Duck({ x, y }: { x: number; y: number }) {
   )
 }
 
-/** The duck on two waves, for the end of a mint screen. `floor` is the color of the last wave, so that it runs into what is below. */
-export function DuckAtSea({ height, floor = '#25477a', className }: { height: number; floor?: string; className: string }) {
+/** Two waves. `floor` is the color of the last one, so that it runs into what is below. */
+function Waves({ floor }: { floor: string }) {
   return (
-    <svg aria-hidden viewBox={`0 0 1440 ${height}`} preserveAspectRatio="xMidYMax slice" className={`block w-full ${className}`}>
-      <Duck x={720} y={height === 420 ? 196 : 218} />
-      <g transform={`translate(0 ${height === 420 ? 160 : 180})`}>
-        <Wave y={60} height={13} bottom={260} className="animate-drift" fill="#4a90c2" />
-        <Wave y={105} height={12} bottom={260} className="animate-drift-back" fill={floor} />
+    <>
+      <Wave y={60} height={13} bottom={260} className="animate-drift" fill="#4a90c2" />
+      <Wave y={105} height={12} bottom={260} className="animate-drift-back" fill={floor} />
+    </>
+  )
+}
+
+/** The end of a mint screen. */
+export function Sea({ floor, className }: { floor: string; className: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" className={`block w-full ${className}`}>
+      <Waves floor={floor} />
+    </svg>
+  )
+}
+
+/** The same with the duck on it, for the last slide. */
+export function DuckAtSea({ className }: { className: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" className={`block w-full ${className}`}>
+      <Duck x={720} y={196} />
+      <g transform="translate(0 160)">
+        <Waves floor="#25477a" />
       </g>
     </svg>
   )
