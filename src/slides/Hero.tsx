@@ -8,7 +8,7 @@ export function Hero({ on }: SlideProps) {
     <Slide id="top" name="Duckify" on={on} className="bg-paper text-ink">
       <h1 className="enter">Music that stays out of your way.</h1>
       <p className={`enter text-[#5b5b61] ${SUB}`} style={after(1)}>
-        Duckify is a small, native Spotify player for Mac and Windows.
+        Duckify is a small, native Spotify player for Mac, Windows and Linux.
       </p>
       <div className="enter mt-[clamp(16px,2.8vh,28px)] flex flex-wrap justify-center gap-3" style={after(2)}>
         <a href="./download.html" className={`${BUTTON} bg-indigo text-white`}>

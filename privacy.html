@@ -31,7 +31,7 @@
     </header>
     <main class="legal mx-auto max-w-[760px] px-[clamp(18px,4vw,40px)] pt-[clamp(28px,7vh,72px)] pb-24">
       <h1>Privacy policy</h1>
-      <p>Last changed on December 28, 2026.</p>
+      <p>Last changed on January 1, 2027.</p>
       <p>
         This policy covers the Duckify desktop app and the website duckify.dev. Duckify is an independent project made by
         <a href="https://github.com/nikola04">nikola04</a>. It has no server and no accounts of its own, and it has no ads
@@ -42,16 +42,17 @@
       <p>To show your library and play your music, Duckify asks Spotify for access to:</p>
       <ul>
         <li>your profile, such as your name and account type. The permission also covers your email address, which Duckify doesn't show or save</li>
-        <li>your playlists, liked songs, saved albums and followed artists, and changes you make to them</li>
+        <li>your playlists, liked songs, saved albums, followed artists and podcasts, and changes you make to them</li>
         <li>what is playing, your devices, recently played songs and your top songs and artists</li>
       </ul>
-      <p>You see this list on Spotify's own page and agree to it before Duckify gets access.</p>
+      <p>You see this list on Spotify's own page and agree to it before Duckify gets access. Duckify asks separately for permission to upload pictures, the first time you change a playlist's cover.</p>
 
       <h2>What stays on your computer</h2>
       <ul>
-        <li>Your Spotify login, in the macOS Keychain or Windows Credential Manager</li>
+        <li>Your Spotify login, in the macOS Keychain, Windows Credential Manager or your Linux keyring. Your ListenBrainz token is there too, if you connected an account</li>
         <li>Your settings, and your Spotify API key if you added one</li>
-        <li>A cache of lists, covers, songs, recent searches and the queue, so that Duckify opens faster</li>
+        <li>A cache of lists, covers, songs, recent searches, what you played last and the queue, so that Duckify opens faster</li>
+        <li>Songs that couldn't be sent to ListenBrainz yet, if you connected an account</li>
         <li>A log file for finding problems. It isn't sent anywhere</li>
       </ul>
 
@@ -59,6 +60,7 @@
       <ul>
         <li><strong>Spotify</strong> gets your login, searches, library changes and playback. <a href="https://www.spotify.com/legal/privacy-policy/">Spotify's privacy policy</a> applies to that.</li>
         <li><strong>LRCLIB</strong> gets the artist, title, album and length of a song when Duckify looks for its lyrics.</li>
+        <li><strong>ListenBrainz</strong> gets the songs you play and when you played them, but only if you connect an account in Settings. That means the artist, title, album, track number, length and Spotify link, and Duckify's version. Your ListenBrainz profile is public. <a href="https://metabrainz.org/privacy">Its privacy policy</a> applies to that.</li>
         <li><strong>GitHub</strong> is asked whether there is a new version, and new versions are downloaded from it. You can turn automatic checks off in Settings.</li>
       </ul>
       <p>Like any website, each of them also sees your IP address. Duckify doesn't sell your data or share it with anyone else.</p>
@@ -66,7 +68,7 @@
       <h2>Remove your data</h2>
       <ol>
         <li>In Duckify's Settings, choose Clear cache. This removes saved lists, covers and songs.</li>
-        <li>Choose Log out. This removes the saved login, recent searches and the queue.</li>
+        <li>Choose Log out. This removes the saved login, recent searches, what you played last and the queue. It also disconnects ListenBrainz; what was already sent stays on your profile there.</li>
         <li>On <a href="https://www.spotify.com/account/apps/">your Spotify account page</a>, remove Duckify's access.</li>
       </ol>
 

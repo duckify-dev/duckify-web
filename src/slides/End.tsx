@@ -23,7 +23,7 @@ export function End({ on }: SlideProps) {
     >
       <h2 className="enter">Take the duck home.</h2>
       <p className={`enter text-[#2f4a5c] ${SUB}`} style={after(1)}>
-        Free, for Mac and Windows. You need Spotify Premium.
+        Free, for Mac, Windows and Linux. You need Spotify Premium.
       </p>
       <a
         href="./download.html"
