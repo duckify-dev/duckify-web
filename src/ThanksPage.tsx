@@ -105,7 +105,7 @@ function steps(id: string, name: string): Step[] {
       },
       {
         title: 'Install it',
-        text: 'For Ubuntu 22.04, Debian 12, Mint 21 and newer. Duckify tells you about a new version, which installs the same way.',
+        text: 'For Ubuntu 22.04, Debian 12, Mint 21 and newer. After that, Duckify updates itself and asks for your password.',
         picture: <Terminal>sudo apt install ./{name}</Terminal>,
       },
       {
